@@ -152,9 +152,10 @@ There are three ways to run your Python code:
 ### Method 1: Run button (easiest)
 1. Click the triangle “Run” button in the top-right corner
 2. Or select the down arrow next to it and select “Run Python File”
+
 ### Method 2: Right-click menu
 3. Right-click anywhere in your code
 4. Select “Run Python File in Terminal”
+
 ### Method 3: Keyboard shortcut
 Press Ctrl + F5 (Windows/Linux) or Cmd + F5 (macOS)
-
