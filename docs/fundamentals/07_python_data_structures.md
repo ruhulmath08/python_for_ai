@@ -7,14 +7,31 @@ Understanding data structures is essential for data pre-processing, handling API
 
 ## Table of Contents
 
-1. [Overview of Core Data Structures](#overview-of-core-data-structures)
-2. [Lists (`list`)](#1-lists-list)
-3. [Dictionaries (`dict`)](#2-dictionaries-dict)
-4. [Tuples (`tuple`)](#3-tuples-tuple)
-5. [Sets (`set`)](#4-sets-set)
-6. [List Comprehensions](#5-list-comprehensions)
-7. [Nested Data Structures for AI Payloads](#6-nested-data-structures-for-ai-payloads)
-8. [Data Structure Selection Matrix](#7-data-structure-selection-matrix)
+- [Overview of Core Data Structures](#overview-of-core-data-structures)
+- [1. Lists (`list`)](#1-lists-list)
+    - [Creating Lists](#creating-lists)
+    - [Accessing Items](#accessing-items)
+    - [Modifying Lists](#modifying-lists)
+    - [Common List Methods](#common-list-methods)
+    - [Checking Lists](#checking-lists)
+- [2. Dictionaries (`dict`)](#2-dictionaries-dict)
+    - [Creating Dictionaries](#creating-dictionaries)
+    - [Accessing Values](#accessing-values)
+    - [Modifying Dictionaries](#modifying-dictionaries)
+    - [Dictionary Methods](#dictionary-methods)
+    - [Nested Dictionaries](#nested-dictionaries)
+- [3. Tuples (`tuple`)](#3-tuples-tuple)
+    - [Creating Tuples](#creating-tuples)
+    - [Accessing Items](#accessing-items-1)
+    - [Tuple Unpacking](#tuple-unpacking)
+- [4. Sets (`set`)](#4-sets-set)
+    - [Creating Sets](#creating-sets)
+    - [Basic Operations](#basic-operations)
+    - [Set Mathematical Operations](#set-mathematical-operations)
+    - [Fast Membership Testing](#fast-membership-testing)
+- [5. List Comprehensions](#5-list-comprehensions)
+- [6. Nested Data Structures for AI Payloads](#6-nested-data-structures-for-ai-payloads)
+- [7. Data Structure Selection Matrix](#7-data-structure-selection-matrix)
 
 ---
 
@@ -35,34 +52,107 @@ Python provides four primary built-in collection data types:
 
 Lists are ordered, mutable sequences that can store items of mixed data types.
 
-### Creating and Accessing Lists
+Think of a list like:
+
+- A shopping list (milk, eggs, bread)
+- A to-do list (tasks in order)
+- A playlist (songs in sequence)
+
+### Creating Lists
 
 ```python
-# Create a list of AI models
-models = ["gpt-4o", "gemini-1.5-pro", "claude-3-5-sonnet"]
+# Empty list
+my_list = []
 
-# Access by index (0-based)
-first_model = models[0]  # "gpt-4o"
-last_model = models[-1]  # "claude-3-5-sonnet"
+# List with items
+fruits = ["apple", "banana", "orange"]
+numbers = [1, 2, 3, 4, 5]
+mixed = ["hello", 42, True, 3.14]  # Different types OK!
+```
 
-# Slicing lists [start:stop]
-sub_list = models[0:2]  # ["gpt-4o", "gemini-1.5-pro"]
+### Accessing Items
+
+Lists are indexed starting at 0:
+
+```python
+fruits = ["apple", "banana", "orange"]
+
+# Get items by index
+print(fruits[0])  # "apple" (first item)
+print(fruits[1])  # "banana"
+print(fruits[-1])  # "orange" (last item)
+print(fruits[-2])  # "banana" (second to last)
+
+# Slicing [start:stop]
+print(fruits[0:2])  # ["apple", "banana"]
+print(fruits[1:])  # ["banana", "orange"]
 ```
 
 ### Modifying Lists
 
+Lists are mutable—you can modify their contents:
+
 ```python
-# Append item to the end
-models.append("llama-3")
+fruits = ["apple", "banana", "orange"]
 
-# Insert item at specific index
-models.insert(1, "mistral-large")
+# Change an item
+fruits[0] = "mango"
+print(fruits)  # ["mango", "banana", "orange"]
 
-# Remove item by value
-models.remove("gpt-4o")
+# Add items
+fruits.append("grape")  # Add to end
+fruits.insert(1, "kiwi")  # Insert at specific index
 
-# Remove item by index (returns removed item)
-popped_model = models.pop(0)
+# Remove items
+fruits.remove("banana")  # Remove by value
+last = fruits.pop()  # Remove and return last item
+del fruits[0]  # Remove by index
+```
+
+### Common List Methods
+
+| Method       | Purpose                      |
+|--------------|------------------------------|
+| `len()`      | Get number of items          |
+| `.count()`   | Count occurrences of an item |
+| `.index()`   | Find index of an item        |
+| `.sort()`    | Sort in-place                |
+| `.reverse()` | Reverse list in-place        |
+| `.copy()`    | Create a shallow copy        |
+
+```python
+numbers = [3, 1, 4, 1, 5, 9]
+
+# Information
+print(len(numbers))  # 6 (length)
+print(numbers.count(1))  # 2 (count occurrences)
+print(numbers.index(4))  # 2 (find index)
+
+# Sorting & reversing
+numbers.sort()  # Sort in-place
+print(numbers)  # [1, 1, 3, 4, 5, 9]
+
+numbers.reverse()  # Reverse order in-place
+print(numbers)  # [9, 5, 4, 3, 1, 1]
+
+# Copying
+new_list = numbers.copy()  # Create a copy
+```
+
+### Checking Lists
+
+```python
+fruits = ["apple", "banana", "orange"]
+
+# Check if item exists
+if "apple" in fruits:
+    print("Found apple!")
+
+# Check if list is non-empty
+if fruits:
+    print("List has items")
+else:
+    print("List is empty")
 ```
 
 ---
@@ -72,55 +162,150 @@ popped_model = models.pop(0)
 Dictionaries store data in key-value pairs. They are vital for representing structured information, JSON responses, and
 API parameters in AI applications.
 
-### Creating and Accessing Dictionaries
+Real-world examples:
+
+- Phone book: Name → Phone number
+- Product catalog: ID → Product details
+- User profile: Username → Settings
+
+### Creating Dictionaries
 
 ```python
-# Create a dictionary representing an AI model configuration
-model_config = {
-    "model_name": "gemini-1.5-pro",
-    "temperature": 0.7,
-    "max_tokens": 2048,
-    "stream": True
+# Empty dictionary
+my_dict = {}
+
+# Dictionary with initial data
+person = {
+    "name": "Alice",
+    "age": 30,
+    "city": "New York"
 }
 
-# Access values by key
-temp = model_config["temperature"]  # 0.7
+# Created with dict() constructor
+scores = dict(math=95, english=87, science=92)
+```
 
-# Safe access using .get() with a fallback default value
-top_p = model_config.get("top_p", 1.0)  # Returns 1.0 if "top_p" key doesn't exist
+### Accessing Values
+
+```python
+person = {"name": "Alice", "age": 30, "city": "New York"}
+
+# Get values by key
+print(person["name"])  # "Alice"
+print(person["age"])  # 30
+
+# Safe access using .get()
+print(person.get("job"))  # None (avoids KeyError)
+print(person.get("job", "Unknown"))  # "Unknown" (default fallback)
 ```
 
 ### Modifying Dictionaries
 
 ```python
-# Add or update key-value pair
-model_config["temperature"] = 0.2
-model_config["system_instruction"] = "You are a helpful assistant."
+person = {"name": "Alice", "age": 30}
 
-# Iterate over keys and values
-for key, value in model_config.items():
-    print(f"{key}: {value}")
+# Add or update key-value pairs
+person["email"] = "alice@email.com"  # Add new key
+person["age"] = 31  # Update existing key
+
+# Remove items
+del person["email"]  # Remove by key
+age = person.pop("age")  # Remove and return value
+person.clear()  # Clear all entries
+```
+
+### Dictionary Methods
+
+```python
+person = {"name": "Alice", "age": 30, "city": "New York"}
+
+# Get keys, values, or items
+print(person.keys())  # dict_keys(['name', 'age', 'city'])
+print(person.values())  # dict_values(['Alice', 30, 'New York'])
+print(person.items())  # dict_items([('name', 'Alice'), ...])
+
+# Check key existence
+if "name" in person:
+    print("Name found!")
+
+# Bulk update
+person.update({"age": 31, "job": "Engineer"})
+```
+
+### Nested Dictionaries
+
+```python
+# Nested dictionary (common in JSON/API responses)
+students = {
+    "alice": {"age": 20, "grade": "A"},
+    "bob": {"age": 21, "grade": "B"},
+    "charlie": {"age": 19, "grade": "A"}
+}
+
+# Access nested data
+print(students["alice"]["grade"])  # "A"
 ```
 
 ---
 
 ## 3. Tuples (`tuple`)
 
-Tuples are ordered, immutable collections. Once created, elements cannot be modified, added, or removed. They are ideal
-for fixed configurations and read-only coordinates or dimensions.
+Tuples are ordered, immutable collections. Once created, elements cannot be modified, added, or removed.
 
-### Creating and Using Tuples
+Use tuples for data that should remain constant:
+
+- Coordinates `(x, y)`
+- RGB colors `(255, 0, 0)`
+- Immutable database records
+- Multiple return values from functions
+
+### Creating Tuples
 
 ```python
-# Create a tuple of image dimensions (width, height, channels)
-image_shape = (1920, 1080, 3)
+# Empty tuple
+empty = ()
 
-# Unpacking tuples
-width, height, channels = image_shape
-print(f"Resolution: {width}x{height}")
+# Tuple with items
+point = (3, 5)
+colors = ("red", "green", "blue")
+
+# Single-item tuple requires a trailing comma!
+single = (42,)  # Note the comma
+not_tuple = (42)  # Evaluates to an integer 42
+
+# Implicit tuple creation
+coordinates = 10, 20
 ```
 
-> **Why Tuples?** Immutability guarantees that values cannot be accidentally altered elsewhere in execution pipelines.
+### Accessing Items
+
+```python
+point = (3, 5)
+colors = ("red", "green", "blue")
+
+# Indexing
+print(point[0])  # 3
+print(colors[-1])  # "blue"
+
+# Slicing
+print(colors[0:2])  # ("red", "green")
+```
+
+### Tuple Unpacking
+
+```python
+# Unpack tuple into variables
+point = (3, 5)
+x, y = point  # x = 3, y = 5
+
+# Multiple variable assignment
+a, b, c = 1, 2, 3
+
+# Swap variables without temporary variables
+x, y = y, x
+```
+
+> **Why Tuples?** Immutability guarantees that values cannot be accidentally altered during execution.
 
 ---
 
@@ -128,17 +313,46 @@ print(f"Resolution: {width}x{height}")
 
 Sets are unordered collections of unique elements. Duplicate items are automatically eliminated upon creation.
 
-### Creating and Operating on Sets
+Think of sets like:
+
+- A bag of unique items
+- Guest list (each person listed once)
+- Unique tags or categories
+
+### Creating Sets
 
 ```python
-# Raw list with duplicate tags
-raw_tags = ["nlp", "vision", "nlp", "llm", "vision"]
+# Empty set (must use set(), not {} which creates an empty dict)
+empty_set = set()
 
-# Convert to set to remove duplicates
-unique_tags = set(raw_tags)
-# Result: {'nlp', 'vision', 'llm'}
+# Set with values
+numbers = {1, 2, 3, 4, 5}
 
-# Set operations
+# Deduplicate a list using set()
+scores = [85, 90, 85, 92, 90]
+unique_scores = set(scores)  # {85, 90, 92}
+```
+
+### Basic Operations
+
+```python
+colors = {"red", "blue"}
+
+# Add items
+colors.add("green")
+
+# Remove items
+colors.remove("blue")  # Raises KeyError if item not found
+colors.discard("yellow")  # No error if item not found
+
+# Check membership
+if "red" in colors:
+    print("Red is available")
+```
+
+### Set Mathematical Operations
+
+```python
 ai_topics = {"llm", "rag", "agents"}
 ml_topics = {"regression", "classification", "llm"}
 
@@ -146,7 +360,22 @@ ml_topics = {"regression", "classification", "llm"}
 overlap = ai_topics.intersection(ml_topics)  # {'llm'}
 
 # Union (combined unique elements)
-all_topics = ai_topics.union(ml_topics)
+all_topics = ai_topics.union(ml_topics)  # {'llm', 'rag', 'agents', 'regression', 'classification'}
+
+# Difference (items in first set but not second)
+unique_ai = ai_topics.difference(ml_topics)  # {'rag', 'agents'}
+```
+
+### Fast Membership Testing
+
+Checking if an element exists in a `set` is significantly faster ($O (1)$ constant time) than searching a `list`
+($O (n)$ linear time):
+
+```python
+allowed_users = {"alice", "bob", "charlie"}
+
+if "alice" in allowed_users:  # O(1) lookup
+    print("Access granted")
 ```
 
 ---
@@ -158,8 +387,9 @@ List comprehensions provide a concise syntax for constructing new lists from exi
 ### Syntax Comparison
 
 ```python
+prompts = ["  hello  ", " explain python ", "summarize text"]
+
 # Traditional loop approach
-prompts = ["hello", "explain python", "summarize text"]
 clean_prompts = []
 for p in prompts:
     clean_prompts.append(p.strip().title())
@@ -167,16 +397,16 @@ for p in prompts:
 # List comprehension approach (Preferred)
 clean_prompts = [p.strip().title() for p in prompts]
 
-# List comprehension with filtering
-filtered = [p for p in prompts if len(p) > 10]
+# List comprehension with filtering condition
+long_prompts = [p.strip() for p in prompts if len(p.strip()) > 10]
 ```
 
 ---
 
 ## 6. Nested Data Structures for AI Payloads
 
-Modern AI APIs (such as OpenAI, Gemini, or Claude) use nested dictionaries and lists (JSON structure) to manage chat
-conversations:
+Modern AI APIs (such as OpenAI, Gemini, or Anthropic Claude) use nested dictionaries and lists (JSON payload structure)
+to manage chat conversations:
 
 ```python
 # Chat completion request payload structure
@@ -195,13 +425,13 @@ chat_history = [
     }
 ]
 
-# Append a new user query to the history
+# Append a new user query to conversation history
 chat_history.append({
     "role": "user",
     "content": "Give me an example of when to use a tuple."
 })
 
-# Access last message content
+# Access latest query content
 latest_query = chat_history[-1]["content"]
 ```
 
@@ -214,4 +444,4 @@ latest_query = chat_history[-1]["content"]
 | Sequential list of items that changes dynamically | **List**            | Message history, batch inputs             |
 | Key-value lookups, configurations, JSON responses | **Dictionary**      | API request payloads, hyperparameters     |
 | Fixed values that must not change                 | **Tuple**           | Image dimensions `(H, W)`, RGB colors     |
-| Removing duplicate records, checking membership   | **Set**             | Unique vocabulary terms, deduplicated IDs |
+| Removing duplicate records, fast lookup           | **Set**             | Unique vocabulary terms, deduplicated IDs |
